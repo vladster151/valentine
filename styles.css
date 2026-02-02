@@ -1,0 +1,172 @@
+/* styles.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffc0d9; /* soft pink */
+  overflow: hidden;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff3c4; /* soft warm yellow */
+  border: 3px solid #ffd86b;
+  border-radius: 20px;
+  padding: 40px 50px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+}
+
+.card h1 {
+  color: #c75b7a;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.buttons {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button.yes {
+  background: #ff8fb1;
+  color: white;
+}
+
+button.yes:hover {
+  transform: scale(1.1);
+}
+
+button.no {
+  background: #ffe0a3;
+  color: #8a5a00;
+  position: relative;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.person {
+  width: 160px;
+  position: absolute;
+  transition: transform 1.2s ease, opacity 0.5s ease;
+}
+
+.left {
+  transform: translateX(-400px);
+}
+
+.right {
+  transform: translateX(400px);
+}
+
+.scene.active .left {
+  transform: translateX(-80px);
+}
+
+.scene.active .right {
+  transform: translateX(80px);
+}
+
+.kiss {
+  width: 180px;
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.kiss.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scene.kiss-time .person {
+  opacity: 0;
+}
+
+#bg-music {
+  display: none;
+}   
+
+.heart {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #ff3b3b;
+  transform: rotate(45deg);
+  animation: floatUp 1.4s ease forwards;
+  pointer-events: none;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff3b3b;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -5px;
+  left: 0;
+}
+
+.heart::after {
+  left: -5px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) rotate(45deg) scale(1.2);
+  }
+}
+
+button.maybe {
+  background: #ffd166; /* warm yellow */
+  color: #333;
+}
+
+button.maybe:hover {
+  transform: scale(1.1);
+}
